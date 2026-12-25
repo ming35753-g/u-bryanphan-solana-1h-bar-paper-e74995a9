@@ -41,8 +41,16 @@ Simulated with next-open fills and 15 bps/side costs (house fee + slippage)
 against an equal-weight buy-and-hold baseline; see `main.ts` header for the
 iteration history. Final numbers are recorded in the commit history / below.
 
-- Dev window (136 bars): reported after local grading.
-- Rolling 72h dev windows and synthetic regimes: reported after local grading.
+- Kit dev grade (`grade-local --driver process`, 136 bars): net PnL
+  **-347.70 USDC** on 10,000 USDC paper capital (-3.48%), 14 trades,
+  max drawdown 3.55%, 0 rejected orders, guardrails met, both executions
+  byte-identical. Equal-weight buy-and-hold over the same window is about
+  -8.6%, so the bot kept roughly 5 points of the drawdown.
+- Rolling 72h dev windows (simulator): mean margin about +0.7% vs buy-and-hold
+  (7/11 windows ahead), vs -1.4% for the first high-turnover momentum version.
+- Synthetic regimes (20 seeds each): ahead of buy-and-hold in downtrends
+  (about +4.2% mean margin), behind in strong uptrends — the known cost of
+  de-risking, kept moderate by the exposure trigger.
 
 ## Run
 
